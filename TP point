@@ -1,0 +1,44 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local savedPosition = nil
+
+-- GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Teleport Button (bottom center)
+local tpButton = Instance.new("TextButton")
+tpButton.Size = UDim2.new(0, 150, 0, 50)
+tpButton.Position = UDim2.new(0.5, -75, 1, -70)
+tpButton.Text = "Set TP Point"
+tpButton.Parent = screenGui
+
+-- Reset Button (middle right)
+local resetButton = Instance.new("TextButton")
+resetButton.Size = UDim2.new(0, 150, 0, 50)
+resetButton.Position = UDim2.new(1, -170, 0.5, -25)
+resetButton.Text = "Reset TP Point"
+resetButton.Parent = screenGui
+
+-- Teleport/Set Position
+tpButton.MouseButton1Click:Connect(function()
+	local character = player.Character
+	if not character then return end
+
+	local hrp = character:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+
+	if savedPosition == nil then
+		savedPosition = hrp.CFrame
+		tpButton.Text = "Teleport"
+	else
+		hrp.CFrame = savedPosition
+	end
+end)
+
+-- Reset Position
+resetButton.MouseButton1Click:Connect(function()
+	savedPosition = nil
+	tpButton.Text = "Set TP Point"
+end)
